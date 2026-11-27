@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>24-Hour Money Leak & Impulse Scan — Free Starter Tool | The Day Zero</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #090D16;
+      color: #F1F5F9;
+    }
+    input[type="number"]::-webkit-inner-spin-button { opacity: 0.4; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Top Bar -->
+  <header class="border-b border-slate-800/80 bg-[#0E1422]/90 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-5 py-3.5 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+        <span class="text-sm font-extrabold tracking-tight text-white">THE DAY ZERO</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-5 py-8 md:py-10 space-y-8">
+
+    <!-- Hero -->
+    <div class="space-y-2">
+      <p class="text-xs font-bold uppercase tracking-widest text-amber-400">30-Second Money & Dopamine Leak Scan</p>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+        How Much Money & Freedom Are Silent Leaks Draining From You?
+      </h1>
+      <p class="text-sm sm:text-base text-slate-400 max-w-2xl">
+        Plug in 3 numbers below to see your real annual leak, test your 24-hour impulse guard, and preview 2 free scripts before upgrading to <strong class="text-slate-200">Zero-Leak Wealth & Impulse OS™</strong>.
+      </p>
+    </div>
+
+    <!-- Step 1: Quick Leak Snapshot -->
+    <section class="p-6 rounded-2xl bg-[#111827] border border-slate-800/90 space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label for="m-subs" class="block text-xs font-semibold text-slate-300 mb-1.5">Unused Subscriptions ($/mo)</label>
+          <input type="number" id="m-subs" value="55" min="0" oninput="calcFreeScan()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-bold focus:outline-none focus:border-amber-400" />
+        </div>
+        <div>
+          <label for="m-impulse" class="block text-xs font-semibold text-slate-300 mb-1.5">Impulse Delivery / Shopping ($/mo)</label>
+          <input type="number" id="m-impulse" value="220" min="0" oninput="calcFreeScan()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-bold focus:outline-none focus:border-amber-400" />
+        </div>
+        <div>
+          <label for="m-rate" class="block text-xs font-semibold text-slate-300 mb-1.5">Your Hourly Value ($/hr)</label>
+          <input type="number" id="m-rate" value="30" min="1" oninput="calcFreeScan()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white font-bold focus:outline-none focus:border-amber-400" />
+        </div>
+      </div>
+
+      <!-- Instant Results -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+        <div class="p-4 rounded-xl bg-slate-900/90 border border-rose-500/25">
+          <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Leaked Every Year</p>
+          <p id="out-annual" class="text-2xl sm:text-3xl font-extrabold text-rose-400 mt-1">$3,300</p>
+          <p id="out-monthly" class="text-xs text-slate-400 mt-1">$275 / month</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900/90 border border-amber-500/30">
+          <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">10-Yr Lost Wealth (8%)</p>
+          <p id="out-10yr" class="text-2xl sm:text-3xl font-extrabold text-amber-400 mt-1">$50,310</p>
+          <p class="text-xs text-amber-200/80 mt-1">Compounded opportunity cost</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+          <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Work Hours Lost / Yr</p>
+          <p id="out-hours" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">110 hrs</p>
+          <p class="text-xs text-slate-400 mt-1">Working just to feed leaks</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: 2 Free Sample Scripts -->
+    <section class="space-y-4">
+      <div>
+        <h2 class="text-lg font-extrabold text-white">2 Free Sample Scripts (Preview)</h2>
+        <p class="text-xs text-slate-400">The full OS includes 10 situational scripts, 10 tailored AI Coach prompts, and a 15-point Wealth Shield.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-5 rounded-2xl bg-[#111827] border border-slate-800/90 flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">Sample #1 · Impulse</span>
+              <button type="button" onclick="copySample(1)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-amber-400 text-amber-300 hover:text-slate-950 text-xs font-bold transition-all">Copy</button>
+            </div>
+            <h3 class="text-sm font-bold text-white mb-2">The 24-Hour Cooling Pause</h3>
+            <pre id="sample-text-1" class="whitespace-pre-wrap font-sans text-xs text-slate-300 bg-slate-950/80 border border-slate-800 rounded-xl p-3">Before buying on impulse:
+1. Am I seeking relief from stress, boredom, or fatigue?
+2. Will I still want this 24 hours from now without a countdown timer?
+3. How many hours of my life does this cost?
+
+Move it to a 24-hour wishlist. If the urge fades tomorrow, keep the cash.</pre>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#111827] border border-slate-800/90 flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">Sample #2 · Subscriptions</span>
+              <button type="button" onclick="copySample(2)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-amber-400 text-amber-300 hover:text-slate-950 text-xs font-bold transition-all">Copy</button>
+            </div>
+            <h3 class="text-sm font-bold text-white mb-2">Clean Subscription Cancellation</h3>
+            <pre id="sample-text-2" class="whitespace-pre-wrap font-sans text-xs text-slate-300 bg-slate-950/80 border border-slate-800 rounded-xl p-3">Hi there, I’m streamlining my monthly expenses and would like to cancel my subscription effective at the end of this billing cycle. Please confirm no further charges will be billed. Thank you!</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3: 5-Question 24-Hour Impulse Check -->
+    <section class="p-6 rounded-2xl bg-[#111827] border border-slate-800/90 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-extrabold text-white">24-Hour Impulse Guard Check (5 Quick Rules)</h2>
+          <p class="text-xs text-slate-400">Check how many of these 5 friction rules you already use today.</p>
+        </div>
+        <span id="guard-score" class="px-3 py-1 rounded-full text-xs font-extrabold bg-rose-500/15 text-rose-300 border border-rose-500/30">
+          0 / 5 Active
+        </span>
+      </div>
+
+      <div id="free-checks" class="space-y-2"></div>
+    </section>
+
+    <!-- Upsell Box -->
+    <section id="unlock-section" class="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-amber-500/15 via-[#111827] to-[#111827] border border-amber-400/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-2xl">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded bg-amber-400/15 text-amber-300 border border-amber-400/30">
+            Founding Launch Offer
+          </span>
+          <span class="text-xs font-semibold text-amber-200/80">Limited launch window · Save $20</span>
+        </div>
+
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white">
+          Get Zero-Leak Wealth &amp; Impulse OS™
+        </h2>
+
+        <div class="flex flex-wrap items-baseline gap-2.5">
+          <span class="text-base font-semibold text-slate-400 line-through">$49.99</span>
+          <span class="text-2xl font-extrabold text-amber-400">$29.99</span>
+          <span class="text-xs font-semibold text-amber-200/90">Founding Launch Special · One-time payment</span>
+        </div>
+
+        <div class="text-xs sm:text-sm text-slate-300 space-y-1 pt-0.5 leading-relaxed">
+          <p>Full Money Leak &amp; Redirect Calculator · Subscription Cut Log</p>
+          <p>All 10 Boundary &amp; Impulse Scripts · 10 1-Click AI Coach Prompts · 15-Point Auto-Saved Wealth Shield</p>
+          <p class="text-slate-400">One-time payment, zero subscriptions.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row md:flex-col gap-2.5 shrink-0 w-full md:w-auto">
+        <button type="button" onclick="copyScanAndGo()" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm text-center transition-all shadow-lg shadow-amber-500/20">
+          Copy Scan &amp; Open Full OS →
+        </button>
+        <p id="upsell-status" class="text-[11px] text-amber-200/80 text-center">Single-user license · Instant access</p>
+      </div>
+    </section>
+
+    <footer class="text-center text-[11px] text-slate-500 pb-6">
+      © 2026 The Day Zero. Free Starter Scan — Single-user personal use only.
+    </footer>
+
+  </main>
+
+  <div id="toast" class="fixed bottom-5 right-5 px-4 py-3 rounded-xl bg-amber-400 text-slate-950 font-bold text-sm shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none z-50">
+    Copied!
+  </div>
+
+  <script>
+    const WHOP_FULL_OS_URL = 'https://whop.com/thedayzero/zero-leak-wealth-impulse-ostm/';
+
+    const FREE_RULES = [
+      'No saved cards in one-click shopping or food delivery apps',
+      '24-hour waiting rule on non-essential buys above $50',
+      'Checked bank/card statements this month for unused subscriptions',
+      'No late-night impulse browsing in bed after 10 PM',
+      'Automatic transfer to savings/investments set on payday'
+    ];
+    let checkedFree = [false, false, false, false, false];
+    let toastTimer;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('translate-y-20', 'opacity-0'), 2200);
+    }
+
+    function copyText(text, msg = 'Copied to clipboard!') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
+
+    function fmtMoney(n) {
+      return '$' + Math.round(n).toLocaleString('en-US');
+    }
+
+    function calcFreeScan() {
+      const subs = Math.max(0, parseFloat(document.getElementById('m-subs').value) || 0);
+      const impulse = Math.max(0, parseFloat(document.getElementById('m-impulse').value) || 0);
+      const rate = Math.max(1, parseFloat(document.getElementById('m-rate').value) || 1);
+
+      const monthly = subs + impulse;
+      const annual = monthly * 12;
+      const r = 0.08 / 12;
+      const fv10 = monthly > 0 ? monthly * ((Math.pow(1 + r, 120) - 1) / r) : 0;
+      const hours = Math.round(annual / rate);
+
+      document.getElementById('out-monthly').textContent = `${fmtMoney(monthly)} / month`;
+      document.getElementById('out-annual').textContent = fmtMoney(annual);
+      document.getElementById('out-10yr').textContent = fmtMoney(fv10);
+      document.getElementById('out-hours').textContent = `${hours.toLocaleString('en-US')} hrs`;
+    }
+
+    function renderFreeChecks() {
+      const wrap = document.getElementById('free-checks');
+      wrap.innerHTML = FREE_RULES.map((rule, idx) => {
+        const active = checkedFree[idx];
+        return `
+          <label class="flex items-center gap-3 p-3 rounded-xl cursor-pointer transition-all ${active ? 'bg-amber-500/10 border border-amber-500/30' : 'bg-slate-900/70 border border-slate-800 hover:border-slate-700'}">
+            <input type="checkbox" ${active ? 'checked' : ''} onchange="toggleFree(${idx})" class="w-4 h-4 rounded accent-amber-400 cursor-pointer shrink-0" />
+            <span class="text-xs sm:text-sm ${active ? 'line-through text-slate-400' : 'text-slate-200'}">${rule}</span>
+          </label>
+        `;
+      }).join('');
+      const count = checkedFree.filter(Boolean).length;
+      const badge = document.getElementById('guard-score');
+      badge.textContent = `${count} / 5 Active`;
+      badge.className = count >= 4
+        ? 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+        : 'px-3 py-1 rounded-full text-xs font-extrabold bg-rose-500/15 text-rose-300 border border-rose-500/30';
+    }
+
+    function toggleFree(idx) {
+      checkedFree[idx] = !checkedFree[idx];
+      renderFreeChecks();
+    }
+
+    function copySample(num) {
+      const txt = document.getElementById(`sample-text-${num}`).textContent;
+      copyText(txt, `Sample Script #${num} copied!`);
+    }
+
+    function copyScanAndGo() {
+      const annual = document.getElementById('out-annual').textContent;
+      const fv10 = document.getElementById('out-10yr').textContent;
+      const hours = document.getElementById('out-hours').textContent;
+      const summary = `My 30-Sec Leak Scan: ${annual}/yr leaked (${hours} worked/yr) = ${fv10} lost over 10 yrs.`;
+      copyText(summary, 'Scan summary copied! Opening Full OS...');
+      document.getElementById('upsell-status').textContent = `Summary copied (${annual}/yr) — link: ${WHOP_FULL_OS_URL}`;
+      if (WHOP_FULL_OS_URL) {
+        window.open(WHOP_FULL_OS_URL, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    calcFreeScan();
+    renderFreeChecks();
+  </script>
+</body>
+</html>
